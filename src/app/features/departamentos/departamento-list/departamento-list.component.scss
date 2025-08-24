@@ -1,0 +1,177 @@
+// src/app/features/departamentos/departamento-list/departamento-list.component.scss
+.departamento-list-container {
+  padding: 2rem;
+  max-width: 1200px;
+  margin: 0 auto;
+
+  .header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 2rem;
+
+    h2 {
+      color: #2c3e50;
+      margin: 0;
+      font-weight: 600;
+    }
+  }
+
+  .filters-section {
+    background: #f8f9fa;
+    padding: 1.5rem;
+    border-radius: 8px;
+    margin-bottom: 2rem;
+
+    .filters-grid {
+      display: grid;
+      grid-template-columns: 1fr 200px auto auto;
+      gap: 1rem;
+      align-items: center;
+
+      @media (max-width: 768px) {
+        grid-template-columns: 1fr;
+      }
+    }
+  }
+
+  .loading {
+    text-align: center;
+    padding: 3rem;
+    color: #6c757d;
+    font-size: 1.1rem;
+
+    i {
+      margin-right: 0.5rem;
+    }
+  }
+
+  .departamentos-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+    gap: 1.5rem;
+  }
+
+  .departamento-card {
+    background: white;
+    border-radius: 12px;
+    padding: 1.5rem;
+    box-shadow: 0 2px 12px rgba(0, 0, 0, 0.1);
+    transition: all 0.3s ease;
+    border: 1px solid #e9ecef;
+
+    &:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.15);
+    }
+
+    &.inactivo {
+      opacity: 0.7;
+      background: #f8f9fa;
+      border-color: #dee2e6;
+    }
+
+    .departamento-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      margin-bottom: 1rem;
+
+      h3 {
+        color: #2c3e50;
+        margin: 0;
+        font-weight: 600;
+        font-size: 1.1rem;
+        flex: 1;
+      }
+
+      .badges {
+        display: flex;
+        gap: 0.5rem;
+
+        .estado-badge {
+          padding: 0.25rem 0.75rem;
+          border-radius: 20px;
+          font-size: 0.75rem;
+          font-weight: 600;
+          text-transform: uppercase;
+
+          &.activo {
+            background: #d4edda;
+            color: #155724;
+          }
+
+          &.inactivo {
+            background: #f8d7da;
+            color: #721c24;
+          }
+        }
+      }
+    }
+
+    .departamento-info {
+      margin-bottom: 1rem;
+
+      .descripcion {
+        color: #6c757d;
+        font-size: 0.9rem;
+        margin-bottom: 1rem;
+        line-height: 1.4;
+
+        i {
+          margin-right: 0.5rem;
+          color: #495057;
+        }
+      }
+
+      .stats {
+        display: flex;
+        flex-direction: column;
+        gap: 0.5rem;
+
+        .stat-item {
+          display: flex;
+          align-items: center;
+          color: #6c757d;
+          font-size: 0.9rem;
+
+          i {
+            width: 16px;
+            margin-right: 0.75rem;
+            color: #495057;
+          }
+        }
+      }
+    }
+
+    .departamento-actions {
+      display: flex;
+      justify-content: flex-start;
+      align-items: center;
+      gap: 0.5rem;
+      border-top: 1px solid #e9ecef;
+      padding-top: 1rem;
+      margin-top: 1rem;
+    }
+  }
+
+  .empty-state {
+    text-align: center;
+    padding: 4rem 2rem;
+    color: #6c757d;
+
+    i {
+      color: #dee2e6;
+      margin-bottom: 1rem;
+    }
+
+    h3 {
+      color: #495057;
+      margin-bottom: 0.5rem;
+    }
+
+    p {
+      margin-bottom: 2rem;
+    }
+  }
+}
